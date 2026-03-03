@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
 
-function App() {
+import React, { useState } from "react";
+
+// Child Component
+function LightSwitch({ isBright, toggleLight }) {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <button onClick={toggleLight}>
+      {isBright ? "Turn OFF" : "Turn ON"}
+    </button>
+  );
+}
+
+// Parent Component
+function Room() {
+  const [isBright, setIsBright] = useState(false);
+
+  const toggleLight = () => {
+    setIsBright((prev) => !prev);
+  };
+
+  return (
+    <div>
+      <h2>{isBright ? "The room is bright" : "The room is dark"}</h2>
+      <LightSwitch isBright={isBright} toggleLight={toggleLight} />
     </div>
   );
 }
 
-export default App;
+export default Room;
